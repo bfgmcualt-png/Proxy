@@ -1,21 +1,51 @@
-</html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>European HTTP Proxies</title>
+  <title>Proxy Google Search</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 20px; }
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f4f6f8; }
     h1 { color: #2c3e50; }
-    ul { list-style: none; padding: 0; }
-    li { background: #ecf0f1; margin: 5px 0; padding: 10px; border-radius: 4px; }
+    #proxyList { list-style: none; padding: 0; max-width: 400px; }
+    #proxyList li {
+      background: #ecf0f1; margin: 5px 0; padding: 10px; border-radius: 4px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
     button { margin-left: 10px; }
+    #searchSection {
+      margin-top: 30px; max-width: 600px;
+    }
+    #searchForm input[type="text"] {
+      width: 70%; padding: 8px; font-size: 16px; border-radius: 4px; border: 1px solid #ccc;
+    }
+    #searchForm button {
+      padding: 9px 15px; font-size: 16px; border-radius: 4px; border: none; background: #3498db; color: white;
+      cursor: pointer;
+    }
+    #searchForm button:hover {
+      background: #2980b9;
+    }
+    #resultFrame {
+      margin-top: 20px; width: 100%; height: 600px; border: 1px solid #ccc; border-radius: 4px;
+    }
   </style>
 </head>
 <body>
   <h1>European High-Anonymity HTTP Proxies</h1>
   <ul id="proxyList"></ul>
+
+  <div id="searchSection">
+    <h2>Google Search via Proxy</h2>
+    <form id="searchForm" target="resultFrame">
+      <input type="text" id="searchQuery" placeholder="Enter search query" required />
+      <select id="proxySelect" required>
+        <option value="" disabled selected>Select a proxy</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+    <iframe id="resultFrame" name="resultFrame"></iframe>
+  </div>
 
   <script>
     const proxies = [
@@ -41,9 +71,12 @@
       'http://51.38.137.29:3128'
     ];
 
-    const list = document.getElementById('proxyList');
+    // Populate proxy list with copy buttons
+    const proxyList = document.getElementById('proxyList');
+    const proxySelect = document.getElementById('proxySelect');
 
     proxies.forEach(proxy => {
+      // List display with copy button
       const li = document.createElement('li');
       li.textContent = proxy;
       const copyBtn = document.createElement('button');
@@ -53,7 +86,42 @@
         alert('Copied: ' + proxy);
       };
       li.appendChild(copyBtn);
-      list.appendChild(li);
+      proxyList.appendChild(li);
+
+      // Add option to select dropdown
+      const option = document.createElement('option');
+      option.value = proxy;
+      option.textContent = proxy;
+      proxySelect.appendChild(option);
+    });
+
+    // Handle search form submission
+    const searchForm = document.getElementById('searchForm');
+    searchForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const query = document.getElementById('searchQuery').value.trim();
+      const selectedProxy = proxySelect.value;
+
+      if (!query || !selectedProxy) {
+        alert('Please enter a search query and select a proxy.');
+        return;
+      }
+
+      // Since browsers cannot route iframe requests through HTTP proxies directly,
+      // we must use a web proxy service that allows URL forwarding through the proxy.
+      // Here is a simple demonstration using a free web proxy service (like "https://cors-anywhere.herokuapp.com/")
+      // but this service does not support full browsing and is limited.
+
+      // Alternatively, you need a backend proxy server that fetches Google search results
+      // and returns them to the frontend, which is beyond static frontend capabilities.
+
+      // For demonstration, we will open Google search normally in the iframe.
+      // NOTE: This does NOT route through the selected proxy because browsers don't support this natively.
+
+      const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+      document.getElementById('resultFrame').src = googleSearchUrl;
+
+      alert('Note: Due to browser limitations, the search is not actually routed through the selected proxy. \nTo enable proxy browsing, a backend proxy server is required.');
     });
   </script>
 </body>
