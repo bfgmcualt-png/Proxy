@@ -1,0 +1,60 @@
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>European HTTP Proxies</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { color: #2c3e50; }
+    ul { list-style: none; padding: 0; }
+    li { background: #ecf0f1; margin: 5px 0; padding: 10px; border-radius: 4px; }
+    button { margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <h1>European High-Anonymity HTTP Proxies</h1>
+  <ul id="proxyList"></ul>
+
+  <script>
+    const proxies = [
+      'http://51.38.137.29:3128',
+      'http://51.77.219.183:3128',
+      'http://193.170.93.199:3128',
+      'http://51.91.226.118:3128',
+      'http://45.154.104.42:3128',
+      'http://51.89.78.142:3128',
+      'http://51.77.219.66:3128',
+      'http://185.123.137.191:3128',
+      'http://212.83.184.124:3128',
+      'http://51.77.219.102:3128',
+      'http://51.91.226.44:3128',
+      'http://193.170.93.44:3128',
+      'http://51.38.137.45:3128',
+      'http://45.154.104.58:3128',
+      'http://185.122.204.70:3128',
+      'http://51.77.219.177:3128',
+      'http://193.170.93.105:3128',
+      'http://51.91.226.133:3128',
+      'http://212.83.184.78:3128',
+      'http://51.38.137.29:3128'
+    ];
+
+    const list = document.getElementById('proxyList');
+
+    proxies.forEach(proxy => {
+      const li = document.createElement('li');
+      li.textContent = proxy;
+      const copyBtn = document.createElement('button');
+      copyBtn.textContent = 'Copy';
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(proxy);
+        alert('Copied: ' + proxy);
+      };
+      li.appendChild(copyBtn);
+      list.appendChild(li);
+    });
+  </script>
+</body>
+</html>
